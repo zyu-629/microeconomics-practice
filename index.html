@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef1f4">
+  <meta name="description" content="微观经济学考前刷题。按专题做题、复刷错题、20 分钟自测，附曼昆第 8 版章节定位。">
+  <title>微观经济学刷题</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="questions.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">跳到题目</a>
+  <header class="topbar">
+    <div class="container heading">
+      <div>
+        <h1>微观经济学刷题</h1>
+        <p class="subtitle">《经济学与中国改革发展》考前练习</p>
+      </div>
+      <a href="#backup" id="backup-link" class="button quiet">进度与备份</a>
+    </div>
+    <div class="container summary">
+      <nav id="navigation" aria-label="练习模式">
+        <a href="#practice" data-mode="practice">章节练习</a>
+        <a href="#wrong" data-mode="wrong">错题本<span id="wrong-badge"></span></a>
+        <a href="#mock" data-mode="mock">限时自测</a>
+      </nav>
+      <span id="overview">正在加载题库</span>
+    </div>
+  </header>
+
+  <main class="container layout" id="workspace" tabindex="-1">
+    <section id="work" class="work" aria-label="刷题区">
+      <p class="loading">正在准备练习题…</p>
+      <noscript><p class="loading">请启用 JavaScript 后刷新页面，即可提交答案和保存进度。</p></noscript>
+    </section>
+    <aside id="sidebar" class="sidebar" aria-label="专题与练习进度"></aside>
+  </main>
+  <div class="container">
+    <p id="status" class="status" role="status" aria-atomic="true"></p>
+  </div>
+  <footer class="container foot">
+    <p>按第一次作业考点编写，章节对应曼昆《经济学原理·微观经济学分册》第 8 版。</p>
+    <p>进度保存在当前浏览器，可导出到其他设备。</p>
+  </footer>
+</body>
+</html>
