@@ -4,14 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#eef1f4">
-  <meta name="description" content="微观经济学考前刷题。按专题做题、复刷错题、20 分钟自测，附曼昆第 8 版章节定位。">
+  <meta name="description" content="微观经济学考前复习。从全科地图展开公式、图解与自测，再按专题刷题。">
   <title>微观经济学刷题</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261205">
   <script defer src="questions.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="review-data.js"></script>
+  <script defer src="review.js"></script>
+  <script defer src="app.js?v=20261205"></script>
 </head>
 <body>
-  <a class="skip" href="#workspace">跳到题目</a>
+  <a class="skip" href="#workspace">跳到主要内容</a>
   <header class="topbar">
     <div class="container heading">
       <div>
@@ -21,8 +23,9 @@
       <a href="#backup" id="backup-link" class="button quiet">进度与备份</a>
     </div>
     <div class="container summary">
-      <nav id="navigation" aria-label="练习模式">
+      <nav id="navigation" aria-label="复习与练习">
         <a href="#practice" data-mode="practice">章节练习</a>
+        <a href="#review" data-mode="review">分层复习</a>
         <a href="#wrong" data-mode="wrong">错题本<span id="wrong-badge"></span></a>
         <a href="#mock" data-mode="mock">限时自测</a>
       </nav>

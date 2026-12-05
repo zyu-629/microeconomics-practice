@@ -1,6 +1,7 @@
 "use strict";
 
 (() => {
+  const workspace = document.querySelector("#workspace");
   const work = document.querySelector("#work");
   const sidebar = document.querySelector("#sidebar");
   const status = document.querySelector("#status");
@@ -16,7 +17,7 @@
   const storageKey = "microeconomics-practice:v1";
   const backupFormat = "microeconomics-practice/v1";
   const mockMinutes = 20;
-  const modes = ["practice", "wrong", "mock", "backup"];
+  const modes = ["practice", "review", "wrong", "mock", "backup"];
   const typeLabels = { all: "全部题型", single: "单项选择", case: "分析计算" };
   const state = { records: {}, drafts: {}, positions: {}, mock: null };
   const selections = new Map();
@@ -31,6 +32,9 @@
   const escape = value => String(value).replace(/[&<>"']/g, character =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]
   );
+  const review = window.createMicroeconomicsReview?.(window.microeconomicsReviewTopics || [], {
+    escape, practiceLink, diagram,
+  });
   const isObject = value => value && typeof value === "object" && !Array.isArray(value);
   const validTime = value => Number.isFinite(value) && value >= 0;
   const validChoice = value => Number.isInteger(value) && value >= 0 && value < choices.length;
@@ -119,6 +123,7 @@
     const [page, query = ""] = location.hash.slice(1).split("?");
     const params = new URLSearchParams(query);
     const mode = modes.includes(page) ? page : "practice";
+    if (mode === "review") return { mode, ...review?.parse(params) };
     const topic = params.get("topic");
     const type = params.get("type");
     return {
@@ -193,6 +198,10 @@
   }
 
   function renderSidebar(route) {
+    if (route.mode === "review") {
+      sidebar.innerHTML = review?.sidebar(route.topic) || "";
+      return;
+    }
     const isPractice = route.mode === "practice";
     const all = [{ id: "all", label: "全部专题" }, ...topics];
     sidebar.innerHTML = `<section><h2>专题目录</h2>${all.map(topic => {
@@ -399,7 +408,7 @@
         prices: [20, 30], quantities: [90, 120, 160] },
       tariff: { q: 97, p: 55, title: "关税收入矩形和两侧的无谓损失", caption: "绿色矩形表示税收，两侧浅金色三角形表示生产和消费扭曲。",
         demand: [[20, 50], [90, 15]], supply: [[20, 0], [75, 55]], guides: [[40, 20], [45, 25], [70, 25], [80, 20]],
-        prices: [20, 25], quantities: [40, 45, 70, 80],
+        prices: [20, 25], quantities: [40, 45, 70, 80], quantityOffsets: { 40: -4, 45: 4 },
         regions: [["tax", [[45, 20], [45, 25], [70, 25], [70, 20]]], ["loss", [[40, 20], [45, 20], [45, 25]]], ["loss", [[70, 20], [70, 25], [80, 20]]]] },
       monopoly: { q: 55, p: 57, title: "统一定价垄断与竞争产量", caption: "MR 与 MC 相交得到垄断产量 18，取需求线上的价格 32。金色为无谓损失。",
         demand: [[0, 50], [50, 0]], supply: [[0, 14], [51, 14]], mr: [[0, 50], [25, 0]],
@@ -425,12 +434,15 @@
       ${showLine(config.demand, "demand", "D")}${showLine(config.supply, "supply", kind === "monopoly" ? "MC" : "S")}
       ${config.mr ? showLine(config.mr, "marginal", "MR") : ""}
       ${config.prices.map(p => label(36, y(p) + 4, p, "end")).join("")}
-      ${config.quantities.map(q => label(x(q), 206, q, "middle")).join("")}
+      ${config.quantities.map(q => label(x(q) + (config.quantityOffsets?.[q] ?? 0), 206, q, "middle")).join("")}
     </svg><figcaption>${config.caption}</figcaption></figure>`;
   }
 
   function render(focus = false) {
     const route = readRoute();
+    workspace.dataset.mode = route.mode;
+    work.setAttribute("aria-label", route.mode === "review" ? "复习资料" : "刷题区");
+    sidebar.setAttribute("aria-label", route.mode === "review" ? "复习专题目录" : "专题与练习进度");
     const gridElement = document.querySelector("#question-grid");
     if (gridElement) gridOpen = gridElement.open;
     for (const link of document.querySelectorAll("[data-mode]")) {
@@ -444,8 +456,14 @@
     renderSidebar(route);
     if (route.mode === "mock") renderMock();
     else if (route.mode === "backup") renderBackup();
-    else renderPractice(route);
-    if (focus) (work.querySelector("#question-title, .panel-title[tabindex]") || document.querySelector("#workspace")).focus();
+    else if (route.mode === "review") {
+      work.innerHTML = review?.render(route) || '<div class="empty"><h2>复习资料加载失败</h2><p>请刷新页面后重试。</p></div>';
+    } else renderPractice(route);
+    if (focus) {
+      const target = route.mode === "review" && route.point
+        ? work.querySelector(".review-point[open] > summary") : null;
+      (target || work.querySelector("#review-title, #question-title, .panel-title[tabindex]") || workspace).focus();
+    }
   }
 
   function routeChanged(focus = false) {
@@ -572,8 +590,9 @@
 
   document.querySelector(".skip").addEventListener("click", event => {
     event.preventDefault();
-    document.querySelector("#workspace").focus();
+    workspace.focus();
   });
+  if (review) work.addEventListener("toggle", review.rememberPoint, true);
   window.addEventListener("hashchange", () => routeChanged(true));
   window.addEventListener("storage", event => {
     if (event.key !== storageKey || !event.newValue) return;
@@ -592,7 +611,7 @@
   });
   window.addEventListener("pageshow", updateTimer);
   document.addEventListener("visibilitychange", updateTimer);
-  routeChanged();
+  routeChanged(Boolean(readRoute().point));
   window.setInterval(updateTimer, 500);
   if (storageError) announce("当前浏览器无法读取进度。可继续刷题，并从「进度与备份」导出。");
 })();
