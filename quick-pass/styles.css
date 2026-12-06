@@ -1,0 +1,264 @@
+/* Hallmark v2 | custom app | dark / system sans / ice cyan | functional tariff chart and live quiz progress */
+/* Frosted surfaces frame the work; the chart and answer states remain readable at hand-held width. */
+:root {
+  color-scheme: dark;
+  --bg: #080f1d;
+  --top: rgba(9, 18, 34, .88);
+  --surface: rgba(20, 35, 57, .82);
+  --surface-subtle: rgba(29, 50, 76, .62);
+  --surface-reflect: rgba(157, 203, 233, .07);
+  --solid: #111f33;
+  --solid-deep: #0a1426;
+  --text: #edf5fd;
+  --muted: #b2c5dc;
+  --soft: #91adc8;
+  --accent: #86ecf0;
+  --accent-strong: #a8f4f4;
+  --accent-on: #082433;
+  --accent-dim: rgba(90, 207, 225, .18);
+  --line: rgba(153, 194, 225, .27);
+  --line-bright: rgba(139, 236, 245, .52);
+  --glow-ice: rgba(30, 144, 172, .26);
+  --glow-azure: rgba(29, 78, 145, .27);
+  --focus: #ffd397;
+  --disabled-bg: #142032;
+  --disabled-text: #8495ad;
+  --danger: #ffd0cc;
+  --danger-bg: #432731;
+  --danger-border: #b37783;
+  --success: #b7f6db;
+  --success-bg: #163633;
+  --success-border: #548f82;
+  --warning: #ffd8a9;
+  --warning-bg: #342d32;
+  --chart: #fbfdfc;
+  --print-text: #172b44;
+  --outline-shadow: rgba(2, 8, 19, .42);
+  --backdrop: rgba(4, 9, 19, .68);
+  --font: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --mono: ui-monospace, "PingFang SC", monospace;
+  --measure: 1160px;
+}
+* {box-sizing: border-box}
+html,body {margin: 0; overflow-x: clip}
+html {background: var(--bg); color: var(--text); font: 16px/1.62 var(--font); scroll-padding-top: 100px}
+body {
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse 680px 460px at 80% 4%, var(--glow-ice), transparent 85%),
+    radial-gradient(ellipse 580px 440px at 2% 48%, var(--glow-azure), transparent 88%),
+    var(--bg);
+}
+[hidden] {display: none !important}
+a {color: var(--accent); text-underline-offset: 3px}
+button,select,input {font: inherit; color: inherit}
+button,select,summary {cursor: pointer}
+button:disabled {background: var(--disabled-bg); color: var(--disabled-text); cursor: default}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible {
+  outline: 2px solid var(--focus); outline-offset: 4px;
+}
+a,button,summary {
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+}
+header {
+  background: var(--top);
+  backdrop-filter: blur(20px);
+  position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--line);
+}
+.bar {
+  max-width: var(--measure); margin: auto; padding: 12px 24px;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
+}
+.brand {justify-self: start; color: var(--text); font-weight: 700; text-decoration: none; white-space: nowrap}
+nav {display: flex; gap: 4px; align-items: center}
+nav a,.sync-control {
+  color: var(--muted); text-decoration: none; white-space: nowrap; border-radius: 8px;
+  font-weight: 620; font-size: .875rem; padding: 8px 12px; min-height: 40px;
+}
+nav a[aria-current],nav a:hover {background: var(--accent-dim); color: var(--accent-strong)}
+.sync-control {justify-self: end; border: 1px solid var(--line); background: var(--surface-subtle); color: var(--text)}
+.sync-control span:first-child {color: var(--accent); font-size: 1.05em; margin-right: 8px}
+.sync-control:hover,.action:hover,.tools button:hover {border-color: var(--line-bright); color: var(--accent-strong)}
+main {max-width: var(--measure); padding: 32px 24px 48px; margin: auto}
+h1,h2,h3,p {margin: 0; overflow-wrap: break-word; min-width: 0}
+h1 {font-size: clamp(2rem,4vw,3rem); font-weight: 760; line-height: 1.14; text-wrap: balance; letter-spacing: -.034em}
+h2 {font-size: 1.28rem; line-height: 1.38}
+h3 {font-size: 1.05rem; line-height: 1.4}
+.sub,.fine,.small-note {color: var(--muted)}
+.fine,.small-note {font-size: .83rem}
+.kicker {font-size: .82rem; color: var(--accent); font-weight: 650; margin-bottom: 8px}
+.sheet,.hero,.tile {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  backdrop-filter: blur(18px);
+}
+.sheet {padding: clamp(20px, 3.4vw, 36px)}
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0,1fr); align-items: center; gap: clamp(20px,4vw,56px);
+  padding: clamp(24px,4.75vw,60px);
+  background: linear-gradient(128deg,var(--surface),var(--surface-reflect)), var(--surface-subtle);
+}
+.hero h1 {font-size: clamp(2.65rem, 6vw, 4.95rem); margin: 8px 0 16px}
+.exam-date {font-size: .93rem; color: var(--soft)}
+.hero .sub {font-size: 1.07rem}
+.hero-actions,.dialog-actions {display: flex; gap: 12px 20px; flex-wrap: wrap; align-items: center; margin-top: 20px}
+.cta {
+  display: inline-flex; gap: 8px; justify-content: center; align-items: center; min-height: 44px; padding: 8px 16px;
+  border: 1px solid transparent; border-radius: 8px; background: var(--accent); color: var(--accent-on);
+  text-decoration: none; font-weight: 720; font-size: .92rem;
+}
+.cta:hover {background: var(--accent-strong)}
+.hero-progress {margin-top: 24px; color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums}
+.hero-progress progress {
+  display: block; width: min(100%, 250px); height: 6px; margin-top: 8px;
+  accent-color: var(--accent); appearance: none;
+}
+.hero-progress progress::-webkit-progress-bar {background: var(--surface-subtle); border-radius: 4px}
+.hero-progress progress::-webkit-progress-value {background: var(--accent); border-radius: 4px}
+.hero-progress progress::-moz-progress-bar {background: var(--accent); border-radius: 4px}
+.feature {display: block; min-width: 0; text-decoration: none}
+.feature:hover .chart-preview {border-color: var(--line-bright)}
+.feature-name {display: flex; justify-content: space-between; gap: 8px; color: var(--text); margin-bottom: 8px; font-size: .93rem}
+.feature-name span {color: var(--accent); font-size: .83rem}
+.chart-preview {
+  max-width: none; margin: 0; background: var(--solid-deep);
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size: 100% 53px,53px 100%; padding: 16px 8px 8px; border-color: var(--line);
+}
+.chart-preview text {fill: var(--text); stroke: none}
+.chart-preview text[paint-order] {stroke: var(--solid-deep); stroke-width: 3px}
+.chart-preview circle {fill: var(--accent)}
+.chart-preview line[stroke="#182f4b"] {stroke: var(--soft)}
+.chart-preview line[stroke="#1f6471"] {stroke: var(--accent)}
+.chart-preview line[stroke="#8e9fad"] {stroke: var(--soft)}
+.chart-preview line[stroke="#9b4e2b"] {stroke: var(--warning)}
+.chart-preview polygon {opacity: .24}
+.route {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin: 12px 0 16px}
+.tile {position: relative; padding: 16px 44px 16px 16px; color: var(--text); text-decoration: none; min-width:0}
+.tile:hover {border-color: var(--line-bright); background: var(--surface-subtle)}
+.tile strong {display: block; color: var(--accent); font-size: .85rem; margin-bottom: 4px}
+.tile p {font-size: .91rem; color: var(--muted); margin-top: 4px}
+.tile-arrow {position: absolute; right: 17px; top: 16px; color: var(--accent)}
+.study-plan {padding: 16px 4px 0; border-top: 1px solid var(--line)}
+.path {color: var(--muted); margin: 8px 0 12px; font-size: .95rem; max-width: 890px}
+.path b {color: var(--text)}
+.section-head {margin-bottom: 16px}
+.section-head p {margin-top: 8px}
+.list {max-width: 980px}
+.list > details {border-bottom: 1px solid var(--line)}
+.list > details:first-child {border-top: 1px solid var(--line)}
+details > summary {display: flex; align-items: flex-start; gap: 8px; padding: 12px 0; list-style: none}
+summary::-webkit-details-marker {display: none}
+details > summary::before {
+  content: ""; width: .45em; height: .45em; flex: none;
+  border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent);
+  transform: rotate(-45deg); margin-top: .55em;
+}
+details[open] > summary::before {transform: rotate(45deg); margin-top: .46em}
+.summary-main {flex: 1; min-width: 0}
+.summary-main b {display:block; font-size: 1.04rem}
+.summary-main small {display:block; font-size:.81rem; color:var(--muted); margin-top:4px}
+.answer {padding: 0 0 16px 20px}
+.answer p {margin: 0 0 8px}
+.answer b {color: var(--accent-strong)}
+.tools {display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px}
+.action,.tools button,.filters select,input {
+  background: var(--surface-subtle); color: var(--text); border: 1px solid var(--line); border-radius: 8px;
+  padding: 8px 12px; min-height: 42px; font-size: .89rem;
+}
+#quiz {max-width: 830px; margin: auto}
+.filters {display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) auto; gap: 8px; margin-bottom: 12px}
+.filters select {min-width: 0; width: 100%; background-color: var(--solid)}
+.filters button[aria-pressed=true] {background: var(--accent-dim); border-color: var(--line-bright)}
+.logline {color:var(--muted); font-size: .86rem; font-variant-numeric: tabular-nums}
+#question {font-size: clamp(1.24rem,3vw,1.85rem); line-height: 1.47; margin: 8px 0 12px; outline-offset: 4px}
+#options {display: grid; gap: 8px}
+.option {
+  width: 100%; min-height: 45px; background: var(--solid-deep); color: var(--text);
+  border: 1px solid var(--line); border-radius: 9px; display: flex; gap: 12px;
+  align-items: flex-start; text-align: left; padding: 8px 12px; line-height: 1.55; overflow-wrap: anywhere;
+}
+.option:hover:not(:disabled) {background: var(--surface-subtle); border-color: var(--line-bright)}
+.option:disabled {background: var(--solid-deep); color: var(--muted); cursor: default}
+.letter {
+  background: var(--surface-subtle); color: var(--accent); font-weight: 700; font-size: .84em;
+  min-width: 24px; text-align: center; border-radius: 4px; margin-top: 4px; flex: none;
+}
+.option[data-mark=right] {background: var(--success-bg); border-color: var(--success-border)}
+.option[data-mark=wrong] {background: var(--danger-bg); border-color: var(--danger-border)}
+.option[data-mark=right] .letter {color: var(--success)}
+.option[data-mark=wrong] .letter {color: var(--danger)}
+.feedback,.given,.end {background: var(--surface-subtle); border-left: 2px solid var(--line-bright); border-radius: 5px; padding: 12px 16px}
+.feedback {margin-top: 12px}
+.feedback p+p,.feedback .action {margin-top: 8px}
+.pager {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line);
+}
+.pager #next:not(:disabled) {background: var(--accent); color: var(--accent-on)}
+.pager #next:hover:not(:disabled) {background: var(--accent-strong); color: var(--accent-on)}
+.table-wrap {max-width: 100%; overflow-x: auto; margin: 8px 0}
+table {width: 100%; border-collapse: collapse; text-align: left; font-size: .88rem; font-variant-numeric: tabular-nums}
+th,td {padding: 8px 8px; border-bottom: 1px solid var(--line); vertical-align: top}
+thead th {color: var(--accent); background: var(--solid-deep)}
+tbody tr:nth-child(even) {background: var(--surface-reflect)}
+figure {max-width: 570px; margin: 12px 0 16px; padding: 12px 12px; background: var(--chart); border: 1px solid var(--line); border-radius: 9px}
+svg {display: block; width: 100%; height: auto}
+figcaption {color: var(--print-text); font-size: .81rem; margin-top: 8px}
+.note {background: var(--warning-bg); border-left: 2px solid var(--warning); padding: 8px 8px}
+.walkthrough {border: 1px solid var(--line-bright); border-radius: 8px; margin-top: 12px}
+.walkthrough > summary {padding: 8px 12px; color: var(--accent-strong); font-weight: 680}
+.walkthrough-body {padding: 0 12px 8px 24px}
+.formula-list {display: grid; gap: 8px}
+.formula-card {border-left: 2px solid var(--line); padding: 8px 8px; background: var(--surface-subtle)}
+.formula-card p {margin: 4px 0 0}
+.eq {font: 600 .91rem/1.6 var(--mono); overflow-wrap: anywhere}
+.page-foot {margin-top: 12px}
+dialog {
+  color: var(--text); background: var(--solid); border: 1px solid var(--line-bright);
+  border-radius: 15px; width: min(545px,calc(100% - 28px)); max-height: calc(100dvh - 35px); padding: 20px;
+
+}
+dialog::backdrop {background: var(--backdrop)}
+.dialog-head {display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px}
+#sync-status {font-variant-numeric: tabular-nums; border-left: 2px solid var(--line-bright); background: var(--surface-subtle); padding: 8px 8px; margin: 12px 0; font-size: .87rem}
+#sync-status[data-error] {border-color: var(--danger-border); color: var(--danger)}
+#sync-form label {display: block; font-size: .9rem; margin-bottom: 4px}
+#sync-token {width: 100%; font-size: 16px}
+.sync-help {margin-top: 12px; font-size: .88rem; color: var(--muted)}
+.sync-help ol {padding-left: 24px; margin: 0}
+.sync-help li + li {margin-top: 4px}
+@media (max-width:720px) {
+  html {scroll-padding-top: 112px}
+  .bar {grid-template-columns:minmax(0,1fr) auto; gap:4px 8px; padding:8px 12px 8px}
+  .brand {font-size:.85rem}
+  .bar nav {grid-row:2;grid-column:1/-1}
+  .sync-control {padding:4px 8px;min-height:33px;font-size:.8rem}
+  nav a {padding:4px 8px;min-height:34px;font-size:.83rem}
+  main {padding: 12px 12px 28px}
+  .hero {grid-template-columns: minmax(0,1fr); gap:20px; padding:24px}
+  .hero h1 {margin:8px 0 12px}
+  .hero-progress {margin-top:16px}
+  .feature {max-width:460px}
+  .route {grid-template-columns: 1fr; gap:8px}
+  .tile {padding:8px 40px 8px 12px}
+  .tile strong,.tile h2 {display:inline-block;margin:0 8px 0 0}
+  .tile h2 {font-size:1rem}
+  .tile p {margin-top:4px}
+  .tile-arrow {right:13px;top:12px}
+  .sheet {padding:16px 16px}
+  .filters {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .filters button {grid-column:1/-1;justify-self:start}
+  .answer {padding-left: 8px}
+}
+@media (prefers-reduced-motion:reduce) {a,button,summary {transition:none}}
+@media print {
+  html,body {background:var(--chart); color:var(--print-text)}
+  .sheet,.hero,.tile,.answer,.given,.end,.note {background:var(--chart);color:var(--print-text);border-color:var(--line);backdrop-filter:none}
+  .answer b,.sub,.fine,.section-head .kicker,.summary-main small {color:var(--print-text)}
+  header,.tools,.filters,.pager,.hero-actions {display:none}
+  figure {break-inside:avoid}
+}
+
+.cta:active, .action:active, .option:active:not(:disabled), nav a:active {border-color: var(--line-bright); filter: brightness(.88)}

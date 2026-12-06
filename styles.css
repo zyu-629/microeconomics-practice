@@ -215,3 +215,5 @@ summary:hover { text-decoration: underline; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .button:active:not(:disabled) { transform: none; }
 }
+
+.topbar-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .4rem; }
