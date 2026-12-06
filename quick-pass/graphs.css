@@ -1,0 +1,58 @@
+.topic-list {max-width: none}
+.topic-stack {margin: 12px 0}
+.topic-stack > details {border-bottom: 1px solid var(--line)}
+.topic-stack > details > summary {padding: 8px 0; color: var(--accent-strong); font-weight: 610}
+.topic-stack > details p {padding-left: 16px; margin-bottom: 12px}
+.topic-actions {display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 8px 0}
+.topic-actions a,.topic-source {font-size: .87rem}
+.topic-source {margin-top: 8px!important; display: inline-block}
+.basics {margin-top: 32px}
+.basics h2 {margin-bottom: 12px}
+.topic-answer .examples {background: var(--surface-subtle); border-left: 2px solid var(--line-bright); border-radius: 6px; padding: 10px 12px; margin: 12px 0}
+.examples p b {display: block}
+.topic-answer .miniquiz {padding: 12px; border: 1px solid var(--line); border-radius: 8px; margin: 12px 0}
+.miniquiz h2 {font-size: .93rem; margin-bottom: 6px}
+.miniquiz .answers {display:flex; flex-wrap: wrap; gap: 8px}
+.miniquiz .answers button,.graph-steps button,.graph-tabs button {border:1px solid var(--line); background:var(--surface-subtle); color:var(--text); border-radius:8px; padding:7px 10px; min-height:42px; font-size:.86rem}
+.miniquiz .answers button[aria-pressed="true"],.graph-steps button[aria-pressed="true"],.graph-tabs button[aria-pressed="true"] {background:var(--accent-dim); border-color:var(--line-bright); color:var(--accent-strong)}
+.miniquiz .feedback:empty {display:none}
+.miniquiz .feedback {font-size:.9rem}
+
+.graph-tabs,.graph-steps {display:flex; flex-wrap:wrap; gap:8px}
+.graph-tabs {border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 16px}
+.graph-layout {display:grid; grid-template-columns:minmax(0,1.5fr) minmax(235px,1fr); gap:16px; align-items:start}
+.graph-canvas-card {background:var(--solid-deep); border:1px solid var(--line); border-radius:12px; padding:12px 14px 10px; box-sizing:border-box}
+.graph-canvas-card canvas {display:block; width:100%; height:280px;}
+.graph-key {display:flex; flex-wrap:wrap; gap:4px 12px; min-height:22px; font-size:.77rem; color:var(--muted)}
+.graph-key > span {display:inline-flex; align-items:center; gap:6px}
+.graph-key > span::before {content:""; width:12px; height:3px; background:var(--muted); border-radius:2px}
+.graph-key > span[data-kind=d]::before {background:var(--accent)}
+.graph-key > span[data-kind=s]::before {background:var(--warning)}
+.graph-key > span[data-kind=old]::before {background:transparent;border-top:2px dashed var(--soft);height:0}
+.graph-key > span[data-kind=cs]::before {background:#67e4ee; height:9px}
+.graph-key > span[data-kind=ps]::before {background:#ffbf86; height:9px}
+.graph-key > span[data-kind=tax]::before {background:#bfa7ff; height:9px}
+.graph-key > span[data-kind=loss]::before {background:#f589a3; height:9px}
+.graph-canvas-card .fine {margin-top:5px}
+.graph-work {padding:3px 0; min-width:0}
+.graph-controls label {display:block; color:var(--muted); font-size:.85rem; margin-bottom:4px}
+.graph-controls select {background:var(--solid); border:1px solid var(--line); color:var(--text); width:100%; min-height:42px; border-radius:8px; padding:8px; font-size:.91rem; margin:0 0 8px}
+.graph-explanation {margin-top:14px}
+.graph-explanation h2 {font-size:1.17rem}
+.graph-explanation p {font-size:.94rem; margin-top:7px}
+.graph-memory {border-left:2px solid var(--line-bright); background:var(--surface-subtle); padding:8px 10px; border-radius:5px; color:var(--accent-strong)}
+.graph-check {margin-top:24px}
+.graph-check h2 {margin-bottom:9px}
+@media(max-width:775px){
+  .graph-layout {grid-template-columns:minmax(0,1fr); gap:10px}
+  .graph-canvas-card {padding:9px 8px}
+}
+@media(max-width:720px){
+  .bar nav {flex-wrap:wrap;gap:1px}
+  .bar nav a {padding:5px 6px;min-height:32px;font-size:.79rem}
+  .graph-tabs {gap:6px}
+  .graph-tabs button,.graph-steps button {padding:6px 8px;font-size:.83rem}
+}
+@media(max-width:355px){
+  .bar nav a {font-size:.77rem;padding-inline:4px}
+}

@@ -144,27 +144,44 @@ document.addEventListener('click',event => {
 });
 function show(){
   const id = location.hash.slice(1) || 'start';
+  const topicRoute = /^quiz-t([1-9]|1[0-2])$/.exec(id);
+  const graphRoute = /^graphs-(draw|shift|surplus)$/.test(id);
   const candidate = get(id);
-  const panel = candidate?.closest('.panel') || get('start');
+  const panel = candidate?.closest('.panel') || (topicRoute ? get('quiz') : graphRoute ? get('graphs') : get('start'));
+  if (topicRoute) {
+    year.value = 'all';
+    topic.value = topicRoute[1];
+    reviewing = false;
+    resetPool();
+  }
   for (const current of panels) current.hidden = current !== panel;
   for (const anchor of document.querySelectorAll('header nav a')){
     if (anchor.hash.slice(1) === panel.id) anchor.setAttribute('aria-current','page');
     else anchor.removeAttribute('aria-current');
   }
-  if (candidate?.tagName === 'DETAILS') {
-    const surrounding = candidate.parentElement.closest('details');
-    if (surrounding) surrounding.open = true;
-    candidate.open = true;
+  if (candidate && candidate !== panel) {
+    if (candidate.tagName === 'DETAILS') {
+      const surrounding = candidate.parentElement.closest('details');
+      if (surrounding) surrounding.open = true;
+      candidate.open = true;
+    }
     requestAnimationFrame(() => candidate.scrollIntoView());
   } else window.scrollTo(0,0);
 }
+get('topics').addEventListener('click',event=>{
+  const choice=event.target.closest('.miniquiz button');
+  if(!choice)return;
+  const quiz=choice.closest('.miniquiz');
+  for(const b of quiz.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===choice));
+  quiz.querySelector('.feedback').textContent=choice.dataset.index===quiz.dataset.correct ? quiz.dataset.got : quiz.dataset.miss;
+});
 window.addEventListener('hashchange',show);
 restoreScope();
 resetPool();
 show();
 progress.start(initial => {
   answers = progress.answers();
-  if (initial && !reviewing) {
+  if (initial && !reviewing && !location.hash.startsWith('#quiz-t')) {
     restoreScope();
     resetPool();
   } else render();
