@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f1d">
+  <meta name="description" content="微观经济学画图练习。逐笔练习供需、福利、消费者选择、成本、市场结构与劳动市场的 17 张图。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>微观经济学 · 画图练习</title>
+  <link rel="stylesheet" href="../styles.css?v=1">
+  <link rel="stylesheet" href="drawing.css?v=1">
+  <script src="drawing.js?v=1" defer></script>
+</head>
+<body>
+  <header>
+    <div class="bar drawing-bar">
+      <a class="brand" href="../">微观经济学快速通关</a>
+      <nav aria-label="画图练习导航">
+        <a href="../#graphs">图形入门</a>
+        <a href="./" aria-current="page">画图练习</a>
+      </nav>
+    </div>
+  </header>
+  <main id="micro-drawing-library" class="drawing-main">
+    <section class="sheet drawing-module" aria-labelledby="drawing-title">
+      <div class="section-head">
+        <h1 id="drawing-title">画图练习</h1>
+        <p class="sub">选一张图，先在纸上猜下一笔，再点开核对。</p>
+      </div>
+      <label for="drawing-picker" class="drawing-picker">选择要练的图</label>
+      <select id="drawing-picker" disabled></select>
+      <div class="graph-sheet">
+        <svg class="micro-graph" role="img" aria-label="微观经济学作图"></svg>
+      </div>
+      <output id="drawing-status" class="drawing-status" aria-live="polite" aria-atomic="true">正在准备作图步骤</output>
+      <div class="drawing-controls" aria-label="作图步骤">
+        <button type="button" class="action" data-previous disabled>上一笔</button>
+        <button type="button" class="cta" data-next disabled>下一笔</button>
+      </div>
+      <noscript><p class="small-note">请开启 JavaScript 查看作图步骤。</p></noscript>
+    </section>
+  </main>
+</body>
+</html>

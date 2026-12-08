@@ -15,3 +15,7 @@ GitHub Pages 从 `main` 分支根目录发布。所有资源使用相对路径�
 新版在线入口为 [快速通关](https://zyu-629.github.io/microeconomics-practice/quick-pass/)，沿用本仓库 GitHub Pages 发布源。计算题的卷面答案、图表和逐步解析放在同一道题下。
 
 点击网页右上角的「设备同步」，按页面流程在各设备连接同一个私有进度仓库 `zyu-629/microeconomics-progress`。细粒度令牌只授权该仓库的 Contents 读写权限。令牌在当前标签页会话内保存，由网页直连 GitHub API。云端按题目和筛选组合合并作答与刷题位置，同一题以时间较新的记录为准。
+
+## 画图练习
+
+[画图练习](https://zyu-629.github.io/microeconomics-practice/quick-pass/drawing/)在「快速通关」导航中独立打开。17 张图按专题分组，逐步显示坐标、曲线、关键点与福利面积。网址可保留当前图和步骤。

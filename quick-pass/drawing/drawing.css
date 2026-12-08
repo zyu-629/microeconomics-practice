@@ -1,0 +1,49 @@
+.drawing-bar {grid-template-columns: minmax(0,1fr) auto}
+.drawing-main {max-width: 940px}
+.drawing-module {
+  --draw-demand: var(--accent);
+  --draw-supply: var(--warning);
+  --draw-policy: var(--success);
+  --draw-average: var(--danger);
+}
+.drawing-module .section-head {margin-bottom: 22px}
+.drawing-picker {display:block; color:var(--muted); font-size:.9rem; margin-bottom:5px}
+#drawing-picker {
+  display:block; width:min(100%, 29rem); min-height:44px; padding:8px 10px;
+  border:1px solid var(--line); border-radius:8px; background:var(--solid-deep); color:var(--text);
+}
+.graph-sheet {
+  min-width:0; margin-top:14px; padding:0 4px; border:1px solid var(--line);
+  border-radius:12px; background:var(--solid-deep); color:var(--text);
+}
+.micro-graph {display:block; max-width:100%}
+.micro-graph text {fill:currentColor; font: 14px var(--font)}
+.micro-graph .axis {stroke:currentColor; stroke-width:1.4}
+.micro-graph .guide {stroke:var(--soft); stroke-width:1; stroke-dasharray:4 4; opacity:.68}
+.micro-graph .a {stroke:var(--draw-demand); stroke-width:2.3}
+.micro-graph .b {stroke:var(--draw-supply); stroke-width:2.3}
+.micro-graph .c {stroke:var(--draw-policy); stroke-width:2.3}
+.micro-graph .d {stroke:var(--draw-average); stroke-width:2.3}
+.micro-graph .changed {stroke-dasharray:6 4}
+.micro-graph .fill-a {fill:color-mix(in srgb,var(--draw-demand) 24%,transparent)}
+.micro-graph .fill-b {fill:color-mix(in srgb,var(--draw-supply) 24%,transparent)}
+.micro-graph .fill-c {fill:color-mix(in srgb,var(--draw-policy) 36%,transparent)}
+.micro-graph line,.micro-graph polygon {pointer-events:none}
+.drawing-status {display:block; margin-top:12px; color:var(--text); font-variant-numeric:tabular-nums}
+.drawing-controls {display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+.drawing-controls button {min-height:44px}
+.drawing-controls .cta:not(:disabled) {background:var(--accent); color:var(--accent-on)}
+.drawing-controls .cta:hover:not(:disabled) {background:var(--accent-strong)}
+.drawing-controls button:disabled {background:var(--disabled-bg); color:var(--disabled-text)}
+@media(max-width:720px){
+  .drawing-bar nav {grid-column:auto; grid-row:auto}
+  .drawing-module {padding:14px 12px}
+  .drawing-module .section-head {margin-bottom:14px}
+  .graph-sheet {padding:0}
+}
+@media(max-width:420px){
+  .drawing-bar {grid-template-columns:minmax(0,1fr); gap:2px}
+  .drawing-bar nav {grid-column:1; grid-row:2}
+  .drawing-main {padding-inline:8px}
+  .drawing-module {padding-inline:8px}
+}
