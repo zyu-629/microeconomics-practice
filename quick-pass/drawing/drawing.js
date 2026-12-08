@@ -360,7 +360,7 @@
 
   function render() {
     const chart = charts.get(selected);
-    const width = Math.floor(svg.clientWidth);
+    const width = Math.floor(svg.getBoundingClientRect().width);
     if (width <= 1) return;
     currentWidth = width;
     const height = Math.max(274, Math.min(360,Math.round(width*.54)));
@@ -410,7 +410,10 @@
   });
   readLocation();
   render();
+  let resizeFrame;
   new ResizeObserver(entries => {
-    if (Math.floor(entries[0].contentRect.width)!==currentWidth) render();
+    if (Math.floor(entries[0].contentRect.width) === currentWidth) return;
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(render);
   }).observe(area);
 })();
