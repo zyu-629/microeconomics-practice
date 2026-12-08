@@ -343,6 +343,8 @@
     picker.append(options);
   }
   let selected = "shift", step = 0, currentWidth = 0;
+  let lastUrlUpdate = -Infinity;
+  let pendingUrlUpdate;
   picker.disabled = false;
   next.disabled = false;
   function readLocation() {
@@ -375,19 +377,34 @@
     previous.disabled = step===0;
     next.textContent = step===chart.steps.length ? "从头再画" : "下一笔";
   }
-  function change() {
+  function updateUrl() {
     const url = new URL(location.href);
     if (selected === "shift") url.searchParams.delete("diagram");
     else url.searchParams.set("diagram", selected);
     if (step === 0) url.searchParams.delete("step");
     else url.searchParams.set("step", step + 1);
-    history.replaceState(null,"",url);
+    if (url.href === location.href) return;
+    lastUrlUpdate = performance.now();
+    try {
+      history.replaceState(history.state, "", url);
+    } catch (error) {
+      if (error.name !== "SecurityError") throw error;
+    }
+  }
+
+  function change() {
     render();
+    // Coalesce rapid clicks to stay below WebKit's history update limit.
+    clearTimeout(pendingUrlUpdate);
+    const delay = 350 - (performance.now() - lastUrlUpdate);
+    if (delay > 0) pendingUrlUpdate = setTimeout(updateUrl, delay);
+    else updateUrl();
   }
   picker.addEventListener("change",() => { selected = picker.value; step=0; change(); });
   previous.addEventListener("click",() => { if (step>0) { step-=1; change(); } });
   next.addEventListener("click",() => { step=(step+1)%(charts.get(selected).steps.length+1); change(); });
   window.addEventListener("popstate", () => {
+    clearTimeout(pendingUrlUpdate);
     readLocation();
     render();
   });
